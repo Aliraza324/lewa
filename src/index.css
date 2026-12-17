@@ -1,0 +1,141 @@
+@import "@fontsource/gloock/latin.css";
+@import "@fontsource-variable/hanken-grotesk/wght.css";
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Gloock", "Bodoni 72", Georgia, serif;
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+
+  /* Built outwards from the brown of Lewa's own logo (umber). */
+  --color-ink: #1b1211;
+  --color-bark: #2b1d1b;
+  --color-umber: #5a3d39;
+  --color-sand: #d3bfae;
+  --color-shell: #f3ebe3;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ink font-sans text-shell antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal text-balance;
+  }
+  p {
+    @apply text-pretty;
+  }
+  ::selection {
+    @apply bg-sand text-ink;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+}
+
+@utility shell-x {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 84rem;
+  padding-inline: clamp(1.125rem, 4vw, 3.5rem);
+}
+
+/* The arched, ring-lit mirrors on the salon floor. */
+@utility arch {
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+}
+@utility ring-lit {
+  box-shadow:
+    0 0 0 1px rgb(255 244 232 / 0.9),
+    0 0 0 5px rgb(255 244 232 / 0.16),
+    0 0 70px rgb(255 226 196 / 0.22);
+}
+
+/* Keeps the logo and nav readable over the photo. */
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 9rem;
+  background: linear-gradient(to bottom, rgb(27 18 17 / 0.8), transparent);
+}
+
+/* Hero photo dissolves into the page instead of ending at an edge. */
+.hero-photo {
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 92%);
+}
+@media (min-width: 64rem) {
+  .hero-photo {
+    mask-image:
+      linear-gradient(to right, transparent 0, #000 42%), linear-gradient(to bottom, #000 72%, transparent);
+    mask-composite: intersect;
+  }
+}
+
+/* Phones held sideways: photo beside the copy, as on desktop. */
+@media (max-width: 63.99rem) and (max-height: 31rem) and (orientation: landscape) {
+  .hero-photo {
+    left: auto;
+    width: 56vw;
+    height: 100%;
+    mask-image: linear-gradient(to right, transparent 0, #000 42%);
+  }
+  .hero-copy {
+    padding-block: 5rem 1.5rem;
+  }
+  .hero-copy h1 {
+    font-size: clamp(2rem, 5.6vw, 3rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo img {
+    animation: settle 1.8s var(--ease-soft) both;
+  }
+  .rise {
+    animation: rise 0.9s var(--ease-soft) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .reveal {
+    transition:
+      opacity 0.8s var(--ease-soft),
+      translate 0.8s var(--ease-soft);
+  }
+  .reveal[data-seen="false"] {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    scale: 1.06;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+}
