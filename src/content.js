@@ -8,6 +8,7 @@ export const salon = {
   email: 'info@lewasalon.com',
   days: 'Monday to Friday',
   hours: '10:30 AM to 8:00 PM',
+  instagram: 'https://www.instagram.com/lewa.hairsalon/',
   map: 'https://www.google.com/maps/search/?api=1&query=Lewa+Salon+23+Caroline+Street+Birmingham',
 }
 

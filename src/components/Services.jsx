@@ -1,9 +1,8 @@
-import { useState } from 'react'
 import { mailto, services } from '../content'
 import Photo from './Photo'
 import Reveal from './Reveal'
 
-export default function Services() {
+export default function Services({ active, onPick }) {
   return (
     <section id="services" className="py-20 lg:py-32">
       <div className="shell-x">
@@ -13,7 +12,7 @@ export default function Services() {
           </h2>
         </Reveal>
         <Tiles />
-        <Mirror />
+        <Mirror active={active} onPick={onPick} />
       </div>
     </section>
   )
@@ -39,9 +38,7 @@ function Tiles() {
 }
 
 /* Desktop: pick a service and the salon mirror shows it. */
-function Mirror() {
-  const [active, setActive] = useState(0)
-
+function Mirror({ active, onPick }) {
   return (
     <div className="mt-16 hidden items-center gap-16 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] xl:gap-28">
       <ul className="border-b border-shell/15">
@@ -50,9 +47,10 @@ function Mirror() {
             <button
               type="button"
               aria-pressed={i === active}
-              onMouseEnter={() => setActive(i)}
-              onFocus={() => setActive(i)}
-              onClick={() => setActive(i)}
+              // Ignores the list scrolling under a still cursor, which would undo a footer pick.
+              onMouseMove={(e) => (e.movementX || e.movementY) && onPick(i)}
+              onFocus={() => onPick(i)}
+              onClick={() => onPick(i)}
               className={`grid w-full cursor-pointer grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-center gap-6 py-4 text-left transition-colors duration-500 ${i === active ? 'text-shell' : 'text-shell/60'}`}
             >
               <span className="font-display text-[clamp(2.5rem,3.9vw,3.6rem)] leading-[1.15]">{s.name}</span>

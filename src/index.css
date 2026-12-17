@@ -82,6 +82,38 @@
   }
 }
 
+/* Footer: a warm light from above, and the outlined name lit from behind. */
+.footer-glow {
+  background: radial-gradient(60rem 26rem at 50% 0, rgb(90 61 57 / 0.45), transparent) var(--color-ink);
+}
+@property --x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+@property --y {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+.wordmark {
+  transition:
+    --x 0.5s var(--ease-soft),
+    --y 0.5s var(--ease-soft);
+}
+.wordmark-line {
+  fill: none;
+  stroke: rgb(243 235 227 / 0.26);
+  stroke-width: 1px;
+}
+.wordmark-line text {
+  vector-effect: non-scaling-stroke;
+}
+.wordmark-glow {
+  fill: var(--color-sand);
+  mask-image: radial-gradient(circle clamp(6rem, 17vw, 20rem) at var(--x) var(--y), #000, transparent);
+}
+
 /* Phones held sideways: photo beside the copy, as on desktop. */
 @media (max-width: 63.99rem) and (max-height: 31rem) and (orientation: landscape) {
   .hero-photo {
@@ -124,6 +156,21 @@
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* No cursor to follow on touch screens, so the light drifts by itself. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .wordmark {
+    animation: drift 9s ease-in-out infinite alternate;
+  }
+}
+@keyframes drift {
+  from {
+    --x: 12%;
+  }
+  to {
+    --x: 88%;
   }
 }
 
